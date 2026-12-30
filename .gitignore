@@ -9,3 +9,7 @@ dist/
 
 # Secrets
 .env
+
+# Couverture
+.coverage
+coverage/

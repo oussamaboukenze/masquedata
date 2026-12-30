@@ -5,3 +5,4 @@ prometheus-client==0.27.0
 # Pour les tests seulement
 pytest==9.2.0
 httpx==0.29.0
+pytest-cov==7.0.0
