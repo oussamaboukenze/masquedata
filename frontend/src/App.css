@@ -1,0 +1,216 @@
+:root {
+  --encre: #15323a;
+  --encre-douce: #51696f;
+  --fond: #e4ecea;
+  --feuille: #ffffff;
+  --trait: #c3d1ce;
+  --erreur: #a3182f;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--encre);
+  background: var(--fond);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  margin: 8px 0 28px;
+  color: var(--encre-douce);
+}
+
+/* Une seule feuille : l'original à gauche, le texte masqué à droite. */
+.feuille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--feuille);
+  border-radius: 12px;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 440px;
+  padding: 24px;
+}
+
+section + section {
+  border-left: 2px dashed var(--trait);
+}
+
+label,
+h2 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+textarea,
+.masque {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  font: inherit;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: inherit;
+}
+
+textarea {
+  padding: 0;
+  border: 0;
+  background: none;
+  resize: none;
+}
+
+textarea::placeholder,
+.vide {
+  color: var(--encre-douce);
+}
+
+.vide {
+  margin: 0;
+  line-height: 1.75;
+}
+
+.masque {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Une couleur de surligneur par type, la même dans le texte et dans le compte. */
+mark,
+li {
+  color: inherit;
+  border-radius: 4px;
+}
+
+mark {
+  padding: 2px 4px;
+  font-weight: 600;
+}
+
+.TEL {
+  background: #ffe27a;
+}
+
+.EMAIL {
+  background: #a5e8df;
+}
+
+.CIN {
+  background: #ffc7d6;
+}
+
+.RIB {
+  background: #d3ccff;
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 2px 10px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 0.9375rem;
+  color: var(--encre-douce);
+}
+
+button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--encre);
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  background: #245260;
+}
+
+button:disabled {
+  color: var(--encre-douce);
+  background: var(--fond);
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+section:has(textarea:focus-visible) {
+  outline: 3px solid #2f8f9d;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+textarea:focus-visible {
+  outline: none;
+}
+
+.erreur {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: var(--erreur);
+  background: #fde8eb;
+}
+
+.trop-long {
+  font-weight: 600;
+  color: var(--erreur);
+}
+
+/* Téléphone : les deux parties l'une sous l'autre. */
+@media (max-width: 720px) {
+  main {
+    padding: 24px 16px;
+  }
+
+  .feuille {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    min-height: 280px;
+    padding: 16px;
+  }
+
+  section + section {
+    border-left: 0;
+    border-top: 2px dashed var(--trait);
+  }
+}

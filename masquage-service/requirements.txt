@@ -1,0 +1,7 @@
+fastapi==0.170.6
+uvicorn==0.58.0
+httpx==0.29.0
+prometheus-client==0.27.0
+
+# Pour les tests seulement
+pytest==9.2.0
