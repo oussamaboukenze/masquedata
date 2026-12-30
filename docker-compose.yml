@@ -1,0 +1,19 @@
+services:
+  detection-service:
+    build: ./detection-service
+
+  masquage-service:
+    build: ./masquage-service
+    environment:
+      # La clé vient de PowerShell, elle n'est jamais écrite ici
+      MASQUE_SECRET: ${MASQUE_SECRET:?la variable MASQUE_SECRET est obligatoire}
+      DETECTION_URL: http://detection-service:8002
+    depends_on:
+      - detection-service
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - masquage-service
